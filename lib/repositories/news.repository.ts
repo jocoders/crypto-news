@@ -1,7 +1,7 @@
 import { db } from '@/lib/db';
 import { eq } from 'drizzle-orm';
 import { news } from '@/db/schema';
-import { unstable_cacheTag as cacheTag } from 'next/cache';
+import { cacheTag } from 'next/cache';
 
 export async function getNews() {
   'use cache';
