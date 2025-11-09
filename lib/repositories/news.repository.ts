@@ -9,13 +9,8 @@ export async function getNews() {
 
   try {
     const result = await db.query.news.findMany({
-      with: {
-        user: true,
-      },
-      orderBy: (news, { desc }) => [desc(news.createdAt)],
+      orderBy: (news, { desc }) => [desc(news.created_at)],
     });
-
-    //cacheLife('days')
 
     return result;
   } catch (error) {
@@ -28,9 +23,6 @@ export const getNewsItem = async (id: number) => {
   try {
     const result = await db.query.news.findFirst({
       where: eq(news.id, id),
-      with: {
-        user: true,
-      },
     });
 
     return result;

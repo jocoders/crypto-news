@@ -1,9 +1,9 @@
-import { cn } from '@/lib/utils'
-import React, { forwardRef } from 'react'
+import { cn } from '@/lib/utils/style';
+import React, { forwardRef } from 'react';
 
 // Form
 interface FormProps extends React.FormHTMLAttributes<HTMLFormElement> {
-  children: React.ReactNode
+  children: React.ReactNode;
 }
 
 export function Form({ className, children, ...props }: FormProps) {
@@ -11,12 +11,12 @@ export function Form({ className, children, ...props }: FormProps) {
     <form className={cn('space-y-6', className)} {...props}>
       {children}
     </form>
-  )
+  );
 }
 
 // Form Group
 interface FormGroupProps extends React.HTMLAttributes<HTMLDivElement> {
-  children: React.ReactNode
+  children: React.ReactNode;
 }
 
 export function FormGroup({ className, children, ...props }: FormGroupProps) {
@@ -24,30 +24,27 @@ export function FormGroup({ className, children, ...props }: FormGroupProps) {
     <div className={cn('space-y-2', className)} {...props}>
       {children}
     </div>
-  )
+  );
 }
 
 // Form Label
 interface FormLabelProps extends React.LabelHTMLAttributes<HTMLLabelElement> {
-  children: React.ReactNode
+  children: React.ReactNode;
 }
 
 export function FormLabel({ className, children, ...props }: FormLabelProps) {
   return (
     <label
-      className={cn(
-        'text-sm font-medium text-canvas-text-contrast',
-        className
-      )}
+      className={cn('text-sm font-medium text-canvas-text-contrast', className)}
       {...props}
     >
       {children}
     </label>
-  )
+  );
 }
 
 // Form Input
-type FormInputProps = React.InputHTMLAttributes<HTMLInputElement>
+type FormInputProps = React.InputHTMLAttributes<HTMLInputElement>;
 
 export const FormInput = forwardRef<HTMLInputElement, FormInputProps>(
   ({ className, ...props }, ref) => {
@@ -56,17 +53,17 @@ export const FormInput = forwardRef<HTMLInputElement, FormInputProps>(
         ref={ref}
         className={cn(
           'flex h-10 w-full rounded-md border border-canvas-border bg-canvas-bg px-3 py-2 text-sm text-canvas-text-contrast placeholder:text-canvas-text focus:outline-none focus:ring-2 focus:ring-primary-solid focus:border-transparent disabled:cursor-not-allowed disabled:opacity-50',
-          className
+          className,
         )}
         {...props}
       />
-    )
-  }
-)
-FormInput.displayName = 'FormInput'
+    );
+  },
+);
+FormInput.displayName = 'FormInput';
 
 // Form Textarea
-type FormTextareaProps = React.TextareaHTMLAttributes<HTMLTextAreaElement>
+type FormTextareaProps = React.TextareaHTMLAttributes<HTMLTextAreaElement>;
 
 export const FormTextarea = forwardRef<HTMLTextAreaElement, FormTextareaProps>(
   ({ className, ...props }, ref) => {
@@ -75,19 +72,19 @@ export const FormTextarea = forwardRef<HTMLTextAreaElement, FormTextareaProps>(
         ref={ref}
         className={cn(
           'flex min-h-[80px] w-full rounded-md border border-canvas-border bg-canvas-bg px-3 py-2 text-sm text-canvas-text-contrast placeholder:text-canvas-text focus:outline-none focus:ring-2 focus:ring-primary-solid focus:border-transparent disabled:cursor-not-allowed disabled:opacity-50',
-          className
+          className,
         )}
         {...props}
       />
-    )
-  }
-)
-FormTextarea.displayName = 'FormTextarea'
+    );
+  },
+);
+FormTextarea.displayName = 'FormTextarea';
 
 // Form Select
 interface FormSelectProps
   extends React.SelectHTMLAttributes<HTMLSelectElement> {
-  options?: Array<{ label: string; value: string }>
+  options?: Array<{ label: string; value: string }>;
 }
 
 export const FormSelect = forwardRef<HTMLSelectElement, FormSelectProps>(
@@ -97,7 +94,7 @@ export const FormSelect = forwardRef<HTMLSelectElement, FormSelectProps>(
         ref={ref}
         className={cn(
           'flex h-10 w-full rounded-md border border-canvas-border bg-canvas-bg px-3 py-2 text-sm text-canvas-text-contrast focus:outline-none focus:ring-2 focus:ring-primary-solid focus:border-transparent disabled:cursor-not-allowed disabled:opacity-50',
-          className
+          className,
         )}
         {...props}
       >
@@ -109,28 +106,31 @@ export const FormSelect = forwardRef<HTMLSelectElement, FormSelectProps>(
             ))
           : children}
       </select>
-    )
-  }
-)
-FormSelect.displayName = 'FormSelect'
+    );
+  },
+);
+FormSelect.displayName = 'FormSelect';
 
 // Form Error
 interface FormErrorProps extends React.HTMLAttributes<HTMLParagraphElement> {
-  children: React.ReactNode
+  children: React.ReactNode;
 }
 
 export function FormError({ className, children, ...props }: FormErrorProps) {
   return (
-    <p className={cn('text-xs font-medium text-alert-text', className)} {...props}>
+    <p
+      className={cn('text-xs font-medium text-alert-text', className)}
+      {...props}
+    >
       {children}
     </p>
-  )
+  );
 }
 
 // Form Description
 interface FormDescriptionProps
   extends React.HTMLAttributes<HTMLParagraphElement> {
-  children: React.ReactNode
+  children: React.ReactNode;
 }
 
 export function FormDescription({
@@ -139,11 +139,8 @@ export function FormDescription({
   ...props
 }: FormDescriptionProps) {
   return (
-    <p
-      className={cn('text-xs text-canvas-text', className)}
-      {...props}
-    >
+    <p className={cn('text-xs text-canvas-text', className)} {...props}>
       {children}
     </p>
-  )
+  );
 }

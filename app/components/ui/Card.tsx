@@ -1,9 +1,9 @@
-import { cn } from '@/lib/utils'
-import React from 'react'
+import { cn } from '@/lib/utils/style';
+import React from 'react';
 
 interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
-  children: React.ReactNode
-  hoverable?: boolean
+  children: React.ReactNode;
+  hoverable?: boolean;
 }
 
 export function Card({
@@ -17,17 +17,17 @@ export function Card({
       className={cn(
         'rounded-lg border border-canvas-border bg-canvas-bg shadow-sm',
         hoverable && 'transition-shadow hover:shadow-md',
-        className
+        className,
       )}
       {...props}
     >
       {children}
     </div>
-  )
+  );
 }
 
 interface CardHeaderProps extends React.HTMLAttributes<HTMLDivElement> {
-  children: React.ReactNode
+  children: React.ReactNode;
 }
 
 export function CardHeader({ className, children, ...props }: CardHeaderProps) {
@@ -35,11 +35,11 @@ export function CardHeader({ className, children, ...props }: CardHeaderProps) {
     <div className={cn('flex flex-col p-6 pb-3', className)} {...props}>
       {children}
     </div>
-  )
+  );
 }
 
 interface CardTitleProps extends React.HTMLAttributes<HTMLHeadingElement> {
-  children: React.ReactNode
+  children: React.ReactNode;
 }
 
 export function CardTitle({ className, children, ...props }: CardTitleProps) {
@@ -47,12 +47,12 @@ export function CardTitle({ className, children, ...props }: CardTitleProps) {
     <h3 className={cn('text-lg font-medium', className)} {...props}>
       {children}
     </h3>
-  )
+  );
 }
 
 interface CardDescriptionProps
   extends React.HTMLAttributes<HTMLParagraphElement> {
-  children: React.ReactNode
+  children: React.ReactNode;
 }
 
 export function CardDescription({
@@ -61,17 +61,14 @@ export function CardDescription({
   ...props
 }: CardDescriptionProps) {
   return (
-    <p
-      className={cn('text-sm text-canvas-text', className)}
-      {...props}
-    >
+    <p className={cn('text-sm text-canvas-text', className)} {...props}>
       {children}
     </p>
-  )
+  );
 }
 
 interface CardContentProps extends React.HTMLAttributes<HTMLDivElement> {
-  children: React.ReactNode
+  children: React.ReactNode;
 }
 
 export function CardContent({
@@ -83,11 +80,11 @@ export function CardContent({
     <div className={cn('p-6 pt-0', className)} {...props}>
       {children}
     </div>
-  )
+  );
 }
 
 interface CardFooterProps extends React.HTMLAttributes<HTMLDivElement> {
-  children: React.ReactNode
+  children: React.ReactNode;
 }
 
 export function CardFooter({ className, children, ...props }: CardFooterProps) {
@@ -95,5 +92,5 @@ export function CardFooter({ className, children, ...props }: CardFooterProps) {
     <div className={cn('flex items-center p-6 pt-0', className)} {...props}>
       {children}
     </div>
-  )
+  );
 }

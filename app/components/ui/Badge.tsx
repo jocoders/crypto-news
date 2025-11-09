@@ -1,5 +1,5 @@
-import { cn } from '@/lib/utils'
-import React from 'react'
+import { cn } from '@/lib/utils/style';
+import React from 'react';
 
 type BadgeVariant =
   | 'default'
@@ -7,14 +7,14 @@ type BadgeVariant =
   | 'outline'
   | 'success'
   | 'warning'
-  | 'danger'
-type StatusType = 'backlog' | 'todo' | 'in_progress' | 'done'
-type PriorityType = 'low' | 'medium' | 'high'
+  | 'danger';
+type StatusType = 'backlog' | 'todo' | 'in_progress' | 'done';
+type PriorityType = 'low' | 'medium' | 'high';
 
 export interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
-  variant?: BadgeVariant
-  status?: StatusType
-  priority?: PriorityType
+  variant?: BadgeVariant;
+  status?: StatusType;
+  priority?: PriorityType;
 }
 
 export default function Badge({
@@ -30,59 +30,55 @@ export default function Badge({
     if (status) {
       switch (status) {
         case 'backlog':
-          return 'secondary'
+          return 'secondary';
         case 'todo':
-          return 'default'
+          return 'default';
         case 'in_progress':
-          return 'warning'
+          return 'warning';
         case 'done':
-          return 'success'
+          return 'success';
         default:
-          return 'default'
+          return 'default';
       }
     }
 
     if (priority) {
       switch (priority) {
         case 'low':
-          return 'secondary'
+          return 'secondary';
         case 'medium':
-          return 'default'
+          return 'default';
         case 'high':
-          return 'danger'
+          return 'danger';
         default:
-          return 'default'
+          return 'default';
       }
     }
 
-    return variant
-  }
+    return variant;
+  };
 
   const variantStyles = {
-    default:
-      'bg-primary-bg text-primary-text',
+    default: 'bg-primary-bg text-primary-text',
     secondary: 'bg-canvas-bg-subtle text-canvas-text-contrast',
-    outline:
-      'border border-canvas-border text-canvas-text-contrast',
-    success:
-      'bg-success-bg text-success-text',
-    warning:
-      'bg-warning-bg text-warning-text',
+    outline: 'border border-canvas-border text-canvas-text-contrast',
+    success: 'bg-success-bg text-success-text',
+    warning: 'bg-warning-bg text-warning-text',
     danger: 'bg-alert-bg text-alert-text',
-  }
+  };
 
-  const badgeVariant = getBadgeVariant()
+  const badgeVariant = getBadgeVariant();
 
   return (
     <span
       className={cn(
         'inline-flex items-center px-2.5 py-0.5 text-xs font-medium rounded-full',
         variantStyles[badgeVariant],
-        className
+        className,
       )}
       {...props}
     >
       {children}
     </span>
-  )
+  );
 }
